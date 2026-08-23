@@ -1,0 +1,16 @@
+{
+  "name": "spcet-lesson-plan-tracker",
+  "version": "1.0.0",
+  "description": "St. Peter's C.E.T. - Lesson Plan Management System (full-stack)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "multer": "^2.0.1"
+  }
+}

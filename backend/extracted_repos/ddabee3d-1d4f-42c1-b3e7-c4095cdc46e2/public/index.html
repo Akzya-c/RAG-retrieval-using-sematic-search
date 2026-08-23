@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Peter's College of Engineering &amp; Technology — Lesson Plan Management System</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     INSTITUTIONAL HEADER
+============================================================ -->
+<header class="college-header">
+  <div class="college-header-inner">
+    <div class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/6f/Anna_University_Logo.svg/200px-Anna_University_Logo.svg.png" alt="College Crest" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>St. Peter's College of Engineering &amp; Technology</h1>
+        <div class="subtitle">Department of Computer Science &amp; Engineering — Lesson Plan Management System</div>
+      </div>
+    </div>
+    <div class="accreditation-badges">
+      <span class="badge-pill gold">NAAC Accredited</span>
+      <span class="badge-pill">ISO 9001:2015</span>
+      <span class="badge-pill">AICTE Approved</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-wrapper">
+
+  <!-- ============================================================
+       LOGIN PAGE
+  ============================================================ -->
+  <div id="loginPage" class="login-shell">
+    <div class="login-intro">
+      <h2>Faculty &amp; Administration Portal</h2>
+      <p>Please sign in with your institutional credentials to continue.</p>
+    </div>
+
+    <div class="login-grid">
+      <!-- Staff login -->
+      <div class="login-card">
+        <h2>Faculty Login</h2>
+        <p class="card-desc">For teaching staff to record and update lesson plans.</p>
+
+        <label class="field-label" for="staffSelect">Faculty Name</label>
+        <select id="staffSelect">
+          <option value="tharani">Dr. Tharani Vimal — Cyber Security</option>
+          <option value="praveen">Dr. KV Praveen — Neural Network &amp; Deep Learning</option>
+          <option value="anitha">Ms. Anitha — Object Oriented Software Engineering</option>
+          <option value="jebamani">Mr. Jebamani — Renewable Energy Sources</option>
+          <option value="snowlin">Ms. Snowlin — Business Analytics</option>
+          <option value="livins">Mr. Livins — Virtualization</option>
+        </select>
+
+        <label class="field-label" for="staffPassword">Password</label>
+        <input type="password" id="staffPassword" placeholder="Enter your password" onkeydown="if(event.key==='Enter') login('staff')">
+
+        <button class="btn btn-primary" onclick="login('staff')">Sign In as Faculty</button>
+      </div>
+
+      <!-- HOD / Principal login -->
+      <div class="login-card">
+        <h2>Administration Login</h2>
+        <p class="card-desc">For Head of Department and Principal to monitor progress.</p>
+
+        <label class="field-label" for="hodRoleSelect">Role</label>
+        <select id="hodRoleSelect">
+          <option value="hod">Head of Department</option>
+          <option value="principal">Principal</option>
+        </select>
+
+        <label class="field-label" for="hodPassword">Password</label>
+        <input type="password" id="hodPassword" placeholder="Enter your password" onkeydown="if(event.key==='Enter') login('hod')">
+
+        <button class="btn btn-primary" onclick="login('hod')">Sign In as Administration</button>
+      </div>
+    </div>
+
+    <p id="loginError"></p>
+  </div>
+
+  <!-- ============================================================
+       MAIN APPLICATION
+  ============================================================ -->
+  <div id="mainApp" class="main-app page-content">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="greeting">
+        <span id="userNameDisplay"></span>
+        <small id="roleLabel"></small>
+      </div>
+      <div class="top-actions">
+        <button id="sendNotifBtn" class="send-notif-btn btn btn-secondary" onclick="openNotifModal()" style="display:none;">Send Notification</button>
+        <div class="notification-wrap">
+          <button class="bell-btn" onclick="toggleNotifPanel()">🔔
+            <span id="notifBadge" class="notif-badge" style="display:none;">0</span>
+          </button>
+          <div id="notifPanel" class="notif-panel">
+            <div class="notif-header">
+              <span>Notifications</span>
+              <button onclick="markAllRead()">Mark all read</button>
+            </div>
+            <div id="notifList" class="notif-list"></div>
+          </div>
+        </div>
+        <button class="logout-btn btn btn-outline" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- ===================== STAFF VIEW ===================== -->
+    <div id="staffView">
+      <div class="selector-bar">
+        <label for="subjectSelect">Subject:</label>
+        <select id="subjectSelect"></select>
+      </div>
+
+      <div class="progress-grid">
+        <div class="progress-card">
+          <div class="label-row"><span id="unitLabel">Unit 1 (CO1)</span><span id="unitPercent">0%</span></div>
+          <div class="bar-track"><div id="unitBar" class="bar-fill" style="width:0%;"></div></div>
+        </div>
+        <div class="progress-card">
+          <div class="label-row"><span>Overall Subject Progress</span><span id="overallPercent">0%</span></div>
+          <div class="bar-track"><div id="overallBar" class="bar-fill" style="width:0%;"></div></div>
+        </div>
+      </div>
+
+      <div id="unitNav" class="unit-nav">
+        <button data-unit="1" class="active">Unit 1 (CO1)</button>
+        <button data-unit="2">Unit 2 (CO2)</button>
+        <button data-unit="3">Unit 3 (CO3)</button>
+        <button data-unit="4">Unit 4 (CO4)</button>
+        <button data-unit="5">Unit 5 (CO5)</button>
+      </div>
+
+      <div id="lessonPlanContainer">
+        <p class="loading-text">Loading lesson plan…</p>
+      </div>
+    </div>
+
+    <!-- ===================== HOD / PRINCIPAL VIEW ===================== -->
+    <div id="hodView" style="display:none;">
+      <div class="selector-bar">
+        <label for="hodStaffSelect">Faculty Member:</label>
+        <select id="hodStaffSelect" onchange="hodLoadStaff()">
+          <option value="">— Choose a faculty member —</option>
+        </select>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="progress" onclick="switchHodTab('progress')">Progress Dashboard</button>
+        <button class="tab-btn" data-tab="deviation" onclick="switchHodTab('deviation')">Deviation Report</button>
+      </div>
+
+      <div id="hodProgressContainer">
+        <p class="loading-text">Select a faculty member to view progress.</p>
+      </div>
+      <div id="hodDeviationContainer" style="display:none;"></div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    St. Peter's College of Engineering &amp; Technology — Department of Computer Science &amp; Engineering<br>
+    Lesson Plan Management System &middot; For internal academic use only
+  </footer>
+</div>
+
+<!-- ============================================================
+     SEND NOTIFICATION MODAL (HOD / Principal)
+============================================================ -->
+<div id="notifModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>Send Notification</h3>
+
+    <label class="field-label">Send to</label>
+    <select id="notifyStaffSelect">
+      <option value="all">All Faculty</option>
+    </select>
+
+    <label class="field-label">Type</label>
+    <select id="notifyType" onchange="toggleNotifFields()">
+      <option value="alert">General Alert</option>
+      <option value="meeting">Meeting</option>
+      <option value="deadline">Deadline Reminder</option>
+    </select>
+
+    <label class="field-label">Message</label>
+    <textarea id="notifMessage" placeholder="Type your message here..."></textarea>
+
+    <input type="datetime-local" id="meetingTime" placeholder="Meeting date &amp; time" style="display:none;">
+    <input type="url" id="meetingLink" placeholder="Meeting link (optional)" style="display:none;">
+    <input type="date" id="deadlineDate" placeholder="Deadline date" style="display:none;">
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="sendNotif()">Send</button>
+      <button class="btn btn-outline" onclick="closeNotifModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Node
+node_modules/
+frontend/node_modules/
+.next/
+dist/
+build/
+
+# Python
+.venv/
+venv/
+__pycache__/
+backend/__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Uploaded/generated data
+uploads/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
