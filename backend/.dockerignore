@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+uploads/
+extracted_repos/
+repomind.db
+*.sqlite
+*.sqlite3

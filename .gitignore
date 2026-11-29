@@ -24,3 +24,10 @@ uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# RepoMind local data
+backend/uploads/
+backend/extracted_repos/
+backend/repomind.db
+*.sqlite
+*.sqlite3
